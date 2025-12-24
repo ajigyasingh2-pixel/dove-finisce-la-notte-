@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Dove Finisce la Notte</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{
+  margin:0;
+  height:100vh;
+  background:radial-gradient(circle at top,#10162a,#02030a 70%);
+  font-family:'Georgia','Times New Roman',serif;
+  color:#f4f4f4;
+  overflow:hidden;
+}
+
+.scene{
+  position:absolute;
+  inset:0;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:24px;
+  text-align:center;
+}
+
+.text{
+  font-size:1.25rem;
+  line-height:1.9;
+  max-width:640px;
+  opacity:0;
+}
+
+.text.show{animation:fadeIn 2.4s ease forwards}
+.text.hide{animation:fadeOut 1.6s ease forwards}
+
+@keyframes fadeIn{
+  from{opacity:0;transform:translateY(18px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes fadeOut{
+  to{opacity:0;transform:translateY(-10px)}
+}
+
+.controls{
+  position:absolute;
+  bottom:28px;
+  width:100%;
+  display:flex;
+  justify-content:center;
+  gap:14px;
+  padding:0 20px;
+}
+
+button{
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(255,255,255,0.35);
+  color:#fff;
+  padding:12px 22px;
+  border-radius:30px;
+  font-size:1rem;
+  cursor:pointer;
+  backdrop-filter:blur(6px);
+  transition:transform .25s, background .25s, border .25s;
+}
+button:active{transform:scale(0.96)}
+button:hover{background:rgba(255,255,255,0.12);border-color:rgba(255,255,255,0.6)}
+
+.choice{
+  animation:choiceIn .8s ease forwards;
+}
+@keyframes choiceIn{
+  from{opacity:0;transform:translateY(10px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+.stars span{
+  position:absolute;
+  color:rgba(255,255,255,0.25);
+  animation:twinkle 6s infinite alternate;
+}
+@keyframes twinkle{
+  from{opacity:0.2}
+  to{opacity:0.6}
+}
+</style>
+</head>
+<body>
+
+<div class="stars">
+  <span style="top:15%;left:20%">✦</span>
+  <span style="top:30%;left:70%">✦</span>
+  <span style="top:60%;left:40%">✦</span>
+  <span style="top:75%;left:80%">✦</span>
+</div>
+
+<div class="scene">
+  <div class="text" id="text"></div>
+</div>
+
+<div class="controls" id="controls"></div>
+
+<script>
+const chapters=[
+ {text:"La notte non arriva all'improvviso.\nSi avvicina lentamente, come certi pensieri che non fanno rumore.",choices:["Continua"]},
+ {text:"Ci sono incontri che non promettono nulla,\nma restano addosso come una luce accesa dietro le palpebre.",choices:["Restare","Tacere"]},
+ {text:"In quel silenzio ho capito che non stavo cercando parole,\nma qualcuno che restasse.",choices:["Aspettare"]},
+ {text:"Forse l'amore è questo:\nnon avere fretta di andarsene quando il mondo tace.",choices:["Rimanere"]}
+];
+
+let i=0;
+const text=document.getElementById('text');
+const controls=document.getElementById('controls');
+
+function render(){
+  controls.innerHTML='';
+  text.className='text show';
+  text.innerText=chapters[i].text;
+  chapters[i].choices.forEach(label=>{
+    const b=document.createElement('button');
+    b.innerText=label;
+    b.className='choice';
+    b.onclick=next;
+    controls.appendChild(b);
+  });
+}
+
+function next(){
+  text.className='text hide';
+  controls.innerHTML='';
+  setTimeout(()=>{
+    i++;
+    if(i<chapters.length){
+      render();
+    }else{
+      text.innerText='La notte finisce dove qualcuno decide di restare.';
+      text.className='text show';
+    }
+  },1600);
+}
+
+render();
+</script>
+</body>
+</html>
